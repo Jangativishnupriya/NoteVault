@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | NoteVault</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Shared Login CSS -->
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+
+    <style>
+
+        /* =========================================
+           NOTEVAULT - REGISTER PAGE
+           Cozy Ivory & Light Brown Theme
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .register-card {
+            width: min(100%, 460px);
+            padding: 30px 35px 23px;
+        }
+
+        .register-card .card-heading {
+            margin-bottom: 18px;
+        }
+
+        .register-card .card-heading h1 {
+            font-size: 32px;
+        }
+
+        .register-card .card-heading p {
+            font-size: 12px;
+        }
+
+        .register-card .form-group {
+            margin-bottom: 12px;
+        }
+
+        .register-card .form-control {
+            min-height: 43px;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .register-card .register-btn {
+            width: 100%;
+            min-height: 47px;
+            margin-top: 8px;
+            padding: 11px 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: linear-gradient(135deg, #946744, #70482d);
+            color: #fffaf3;
+
+            font-family: "Playfair Display", serif;
+            font-size: 15px;
+            font-weight: 600;
+
+            box-shadow: 0 7px 17px rgba(93, 59, 34, .2);
+            transition: all .25s ease;
+            cursor: pointer;
+        }
+
+        .register-card .register-btn span {
+            font-family: "DM Sans", sans-serif;
+            font-size: 19px;
+            transition: transform .25s ease;
+        }
+
+        .register-card .register-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #805737, #5e3c26);
+            box-shadow: 0 10px 22px rgba(93, 59, 34, .24);
+        }
+
+        .register-card .register-btn:hover span {
+            transform: translateX(4px);
+        }
+
+        .register-card .field-error {
+            margin-top: 4px;
+            color: #a64d3e;
+            font-size: 11px;
+        }
+
+        .register-card .alert {
+            margin-bottom: 13px;
+        }
+
+        .register-card .register-section {
+            margin-top: 15px;
+        }
+
+        .register-card .card-footer-text {
+            margin-top: 15px;
+            padding-top: 12px;
+        }
+
+        /* =========================================
+           DESKTOP - FIT THE VIEWPORT
+        ========================================= */
+
+        @media (min-width: 681px) {
+
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                min-height: 0;
+                margin: 0;
+                overflow: hidden;
+            }
+
+            .page-wrapper {
+                width: 100%;
+                height: 100vh;
+                height: 100svh;
+                min-height: 0;
+
+                padding: 10px 4% 5px;
+                overflow: hidden;
+            }
+
+            .brand-header {
+                font-size: clamp(24px, 2.2vw, 30px);
+            }
+
+            .brand-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+            .brand-tagline {
+                margin-top: 2px;
+                font-size: 12px;
+            }
+
+            .register-scene {
+                width: min(1120px, 100%);
+                min-height: 0;
+                flex: 1;
+
+                margin: 0 auto;
+                padding: 5px 20px 25px;
+
+                gap: clamp(15px, 3vw, 30px);
+                align-items: center;
+            }
+
+            .register-card {
+                width: min(100%, 460px);
+                padding: clamp(20px, 3vh, 30px)
+                         clamp(22px, 3vw, 35px)
+                         clamp(16px, 2vh, 23px);
+            }
+
+            .register-card .card-heading {
+                margin-bottom: clamp(10px, 2vh, 18px);
+            }
+
+            .register-card .card-heading h1 {
+                font-size: clamp(27px, 2.5vw, 32px);
+            }
+
+            .register-card .form-group {
+                margin-bottom: clamp(8px, 1.5vh, 12px);
+            }
+
+            .register-card .form-control {
+                min-height: clamp(38px, 5vh, 43px);
+                padding: 9px 13px;
+            }
+
+            .register-card .register-btn {
+                min-height: 43px;
+                margin-top: 5px;
+            }
+
+            .register-card .register-section {
+                margin-top: 11px;
+            }
+
+            .register-card .card-footer-text {
+                margin-top: 11px;
+                padding-top: 9px;
+            }
+
+            .register-scene .door-scene {
+                height: min(55vh, 450px);
+                min-height: 0;
+            }
+
+            .register-scene .door-frame {
+                height: min(43vh, 350px);
+                width: min(230px, 21vw);
+            }
+
+            .register-scene .door-caption {
+                margin-top: 12px;
+            }
+
+            .register-scene .lock-character {
+                bottom: 18px;
+            }
+
+            .page-footer {
+                padding: 4px 0 2px;
+                margin-top: 0;
+                font-size: 11px;
+            }
+        }
+
+        /* =========================================
+           SHORT LAPTOP SCREENS
+        ========================================= */
+
+        @media (min-width: 681px) and (max-height: 800px) {
+
+            .page-wrapper {
+                padding-top: 5px;
+                padding-bottom: 3px;
+            }
+
+            .register-scene {
+                padding-top: 3px;
+                padding-bottom: 18px;
+            }
+
+            .register-card {
+                padding: 17px 27px 14px;
+            }
+
+            .register-card .card-heading {
+                margin-bottom: 9px;
+            }
+
+            .register-card .card-heading h1 {
+                font-size: 27px;
+            }
+
+            .register-card .card-heading p {
+                margin-top: 5px;
+            }
+
+            .register-card .form-group {
+                margin-bottom: 7px;
+            }
+
+            .register-card .form-control {
+                min-height: 36px;
+                padding: 7px 12px;
+            }
+
+            .register-card .register-btn {
+                min-height: 39px;
+                margin-top: 3px;
+            }
+
+            .register-card .register-section {
+                margin-top: 8px;
+            }
+
+            .register-card .card-footer-text {
+                margin-top: 8px;
+                padding-top: 7px;
+            }
+
+            .register-scene .door-scene {
+                height: 49vh;
+            }
+
+            .register-scene .door-frame {
+                height: 38vh;
+                max-height: 300px;
+            }
+        }
+
+        /* =========================================
+           TABLET AND MOBILE
+           Natural vertical scrolling
+        ========================================= */
+
+        @media (max-width: 680px) {
+
+            html,
+            body {
+                width: 100%;
+                height: auto;
+                min-height: 100%;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            .page-wrapper {
+                width: 100%;
+                height: auto;
+                min-height: 100svh;
+                padding: 18px 15px 12px;
+                overflow: hidden;
+            }
+
+            .register-scene {
+                width: 100%;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5px 145px;
+            }
+
+            .register-card {
+                width: 100%;
+                max-width: 460px;
+                padding: 27px 23px 22px;
+            }
+
+            .register-card .card-heading h1 {
+                font-size: 30px;
+            }
+
+            .register-scene .door-scene {
+                width: 100%;
+                height: 340px;
+                min-height: 0;
+            }
+
+            .register-scene .door-frame {
+                width: 190px;
+                height: 280px;
+            }
+
+            .register-scene .lock-character {
+                bottom: 18px;
+            }
+
+            .page-footer {
+                margin-top: 0;
+                padding-bottom: 8px;
+            }
+        }
+
+        /* Very small mobile screens */
+
+        @media (max-width: 380px) {
+
+            .register-card {
+                padding: 23px 18px 19px;
+            }
+
+            .register-card .card-heading h1 {
+                font-size: 27px;
+            }
+
+            .register-card .form-control {
+                min-height: 41px;
+            }
+
+            .brand-header {
+                font-size: 26px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- BRAND HEADER -->
+
+    <header class="brand-header">
+
+        <div class="brand-icon">✦</div>
+
+        <span>NoteVault</span>
+
+    </header>
+
+    <p class="brand-tagline">
+        Your thoughts, safely kept.
+    </p>
+
+
+    <!-- MAIN REGISTRATION AREA -->
+
+    <main class="login-scene register-scene">
+
+
+        <!-- REGISTRATION CARD -->
+
+        <section class="login-card register-card">
+
+
+            <div class="card-heading">
+
+                <span class="eyebrow">
+                    YOUR PERSONAL SPACE
+                </span>
+
+                <h1>Create Account</h1>
+
+                <p>
+                    A safe little space for all your thoughts.
+                </p>
+
+            </div>
+
+
+            <!-- GENERAL ERROR -->
+
+            <div th:if="${error}"
+                 class="alert alert-danger small"
+                 th:text="${error}">
+            </div>
+
+
+            <!-- REGISTRATION FORM -->
+
+            <form th:action="@{/register}"
+                  th:object="${registrationRequest}"
+                  method="post"
+                  id="registrationForm">
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input type="text"
+                           id="username"
+                           th:field="*{username}"
+                           class="form-control"
+                           placeholder="Enter your username"
+                           autocomplete="username"
+                           required>
+
+                    <div class="field-error"
+                         th:errors="*{username}">
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           th:field="*{email}"
+                           class="form-control"
+                           placeholder="you@example.com"
+                           autocomplete="email"
+                           required>
+
+                    <div class="field-error"
+                         th:errors="*{email}">
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           th:field="*{password}"
+                           class="form-control"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           required>
+
+                    <div class="field-error"
+                         th:errors="*{password}">
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           th:field="*{confirmPassword}"
+                           class="form-control"
+                           placeholder="Re-enter your password"
+                           autocomplete="new-password"
+                           required>
+
+                    <div class="field-error"
+                         th:errors="*{confirmPassword}">
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit" class="register-btn">
+
+                    Create My Account
+
+                    <span>→</span>
+
+                </button>
+
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="register-section">
+
+                Already have an account?
+
+                <a th:href="@{/login}">
+                    Sign in
+                </a>
+
+            </div>
+
+
+            <!-- FOOTER TEXT -->
+
+            <div class="card-footer-text">
+
+                Your personal space, securely stored.
+
+            </div>
+
+
+        </section>
+
+
+        <!-- VAULT DOOR -->
+
+        <section class="door-scene" id="doorScene">
+
+
+            <div class="door-label">
+                YOUR VAULT
+            </div>
+
+
+            <div class="door-frame">
+
+                <div class="door" id="vaultDoor">
+
+                    <div class="door-panel door-panel-top"></div>
+
+                    <div class="door-panel door-panel-bottom"></div>
+
+
+                    <div class="door-brand">
+
+                        <span>✦</span>
+
+                        <small>NoteVault</small>
+
+                    </div>
+
+
+                    <div class="door-handle"></div>
+
+                    <div class="door-keyhole">♙</div>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="door-caption" id="doorCaption">
+
+                Your vault awaits...
+
+            </div>
+
+
+        </section>
+
+
+        <!-- LOCK MASCOT -->
+
+        <div class="lock-character" id="lockCharacter">
+
+
+            <div class="lock-shackle"></div>
+
+
+            <div class="lock-body">
+
+
+                <div class="lock-eyes">
+
+                    <span class="eye eye-left">
+
+                        <span class="pupil"></span>
+
+                    </span>
+
+
+                    <span class="eye eye-right">
+
+                        <span class="pupil"></span>
+
+                    </span>
+
+                </div>
+
+
+                <div class="lock-brows">
+
+                    <span></span>
+
+                    <span></span>
+
+                </div>
+
+
+                <div class="lock-mouth"></div>
+
+                <div class="lock-keyhole"></div>
+
+
+            </div>
+
+
+            <div class="lock-arm arm-left">
+
+                <span class="lock-hand"></span>
+
+            </div>
+
+
+            <div class="lock-arm arm-right">
+
+                <span class="lock-hand"></span>
+
+            </div>
+
+
+            <div class="lock-leg leg-left">
+
+                <span class="lock-foot"></span>
+
+            </div>
+
+
+            <div class="lock-leg leg-right">
+
+                <span class="lock-foot"></span>
+
+            </div>
+
+
+            <div class="mascot-key" id="mascotKey">
+
+                <span class="key-ring"></span>
+
+                <span class="key-shaft"></span>
+
+                <span class="key-tooth"></span>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- PAGE FOOTER -->
+
+    <footer class="page-footer">
+
+        Made with care for your thoughts ♡
+
+    </footer>
+
+
+</div>
+
+
+<!-- Bootstrap JavaScript -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Page Not Found | NoteVault</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #fff8ef, #f3e5d3);
+            font-family: 'DM Sans', sans-serif;
+            color: #493323;
+        }
+
+        .error-card {
+            width: 100%;
+            max-width: 560px;
+            padding: 55px 40px;
+            text-align: center;
+            background: rgba(255, 253, 249, 0.95);
+            border: 1px solid #ead8c3;
+            border-radius: 24px;
+            box-shadow: 0 20px 55px rgba(91, 62, 37, 0.12);
+        }
+
+        .brand {
+            margin-bottom: 35px;
+            color: #795638;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: #c49a62;
+        }
+
+        .error-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 100px;
+            line-height: 1;
+            font-weight: 700;
+            color: #c49a62;
+            text-shadow: 3px 4px 0 #f1e1ce;
+            margin-bottom: 22px;
+        }
+
+        .error-icon {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #493323;
+        }
+
+        .description {
+            max-width: 390px;
+            margin: 0 auto;
+            color: #897762;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 13px 28px;
+            border-radius: 10px;
+            background: #795638;
+            color: #fff8ef;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .home-button:hover {
+            background: #5d4029;
+            color: #fff8ef;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(91, 62, 37, 0.2);
+        }
+
+        .footer-text {
+            margin-top: 35px;
+            color: #b09b83;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .error-card {
+                padding: 40px 22px;
+            }
+
+            .error-number {
+                font-size: 80px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="error-card">
+
+        <div class="brand">
+            <span>✦</span> NoteVault
+        </div>
+
+        <div class="error-number">404</div>
+
+        <div class="error-icon">📜</div>
+
+        <h1>Looks Like This Page Got Lost!</h1>
+
+        <p class="description">
+            The page you're looking for doesn't exist or may have
+            been moved. Don't worry, your precious notes are safe
+            inside your vault.
+        </p>
+
+        <a th:href="@{/dashboard}" class="home-button">
+            Return to My Vault →
+        </a>
+
+        <p class="footer-text">
+            Your thoughts, safely kept. ✦
+        </p>
+
+    </main>
+
+</body>
+</html>

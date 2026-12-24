@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Account | NoteVault</title>
+
+<!-- Bootstrap -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<!-- Google Fonts -->
+<link
+	href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+	--ivory: #fffaf3;
+	--cream: #f8efe3;
+	--light-brown: #d7b99a;
+	--brown: #805b3c;
+	--dark-brown: #60452f;
+	--gold: #bd965f;
+	--text: #66513f;
+	--muted: #a18c78;
+	--white: #fffdf9;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: 'DM Sans', sans-serif;
+	background: var(--ivory);
+	color: var(--text);
+}
+
+.account-page {
+	min-height: 100vh;
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+}
+
+.account-main {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 30px 20px;
+}
+
+.account-container {
+	width: 100%;
+	max-width: 850px;
+}
+
+.page-heading {
+	text-align: center;
+	margin-bottom: 28px;
+}
+
+.page-heading h1 {
+	font-family: 'Playfair Display', serif;
+	font-size: 34px;
+	font-weight: 600;
+	color: var(--dark-brown);
+	margin-bottom: 8px;
+}
+
+.page-heading p {
+	color: var(--muted);
+	font-size: 14px;
+	margin: 0;
+}
+
+.account-card {
+	background: var(--white);
+	border: 1px solid #eee3d6;
+	border-radius: 18px;
+	padding: 35px 40px;
+	box-shadow: 0 10px 30px rgba(96, 69, 47, 0.07);
+}
+
+.profile-section {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding-bottom: 28px;
+	border-bottom: 1px solid #eee5da;
+	margin-bottom: 28px;
+}
+
+.profile-avatar {
+	width: 78px;
+	height: 78px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: #f3e5d4;
+	color: var(--brown);
+	font-family: 'Playfair Display', serif;
+	font-size: 32px;
+	font-weight: 600;
+	border: 2px solid #e8d4bd;
+}
+
+.profile-info h2 {
+	font-family: 'Playfair Display', serif;
+	font-size: 24px;
+	color: var(--dark-brown);
+	margin-bottom: 6px;
+}
+
+.profile-info p {
+	font-size: 13px;
+	color: var(--muted);
+	margin: 0;
+}
+
+.details-heading {
+	font-family: 'Playfair Display', serif;
+	font-size: 20px;
+	color: var(--dark-brown);
+	margin-bottom: 22px;
+}
+
+.details-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 22px;
+}
+
+.detail-item {
+	background: #fffaf4;
+	border: 1px solid #f0e5d8;
+	border-radius: 11px;
+	padding: 17px 19px;
+	min-width: 0;
+}
+
+.detail-label {
+	display: block;
+	color: var(--muted);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	margin-bottom: 8px;
+}
+
+.detail-value {
+	color: var(--dark-brown);
+	font-size: 14px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.status-active {
+	color: #65845d;
+}
+
+.status-disabled {
+	color: #b45e52;
+}
+
+.account-actions {
+	display: flex;
+	justify-content: center;
+	gap: 14px;
+	margin-top: 30px;
+}
+
+.back-btn {
+	display: inline-block;
+	padding: 11px 25px;
+	border-radius: 8px;
+	background: var(--brown);
+	color: white;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: 0.3s;
+}
+
+.back-btn:hover {
+	background: var(--dark-brown);
+	color: white;
+	transform: translateY(-2px);
+}
+
+.account-footer {
+	text-align: center;
+	padding: 15px;
+	color: var(--muted);
+	font-size: 11px;
+}
+
+/* Short desktop screens */
+@media ( max-height : 750px) and (min-width: 769px) {
+	.account-main {
+		padding: 16px 20px;
+	}
+	.page-heading {
+		margin-bottom: 18px;
+	}
+	.page-heading h1 {
+		font-size: 29px;
+	}
+	.account-card {
+		padding: 25px 35px;
+	}
+	.profile-section {
+		padding-bottom: 18px;
+		margin-bottom: 18px;
+	}
+	.profile-avatar {
+		width: 65px;
+		height: 65px;
+	}
+	.details-grid {
+		gap: 14px;
+	}
+	.detail-item {
+		padding: 13px 16px;
+	}
+	.account-actions {
+		margin-top: 20px;
+	}
+}
+
+/* Tablet and mobile */
+@media ( max-width : 768px) {
+	.account-main {
+		padding: 25px 16px;
+	}
+	.page-heading h1 {
+		font-size: 29px;
+	}
+	.account-card {
+		padding: 25px 22px;
+	}
+	.details-grid {
+		grid-template-columns: 1fr;
+		gap: 13px;
+	}
+}
+
+@media ( max-width : 480px) {
+	.profile-section {
+		gap: 14px;
+	}
+	.profile-avatar {
+		width: 62px;
+		height: 62px;
+		font-size: 25px;
+	}
+	.profile-info h2 {
+		font-size: 20px;
+	}
+	.account-card {
+		padding: 22px 17px;
+	}
+	.page-heading h1 {
+		font-size: 26px;
+	}
+}
+</style>
+</head>
+
+<body>
+
+	<div class="account-page">
+
+		<!-- Shared Navbar -->
+		<div th:replace="~{fragments/navbar :: mainNavbar}"></div>
+
+		<main class="account-main">
+
+			<div class="account-container">
+
+				<!-- Page Heading -->
+				<div class="page-heading">
+					<h1>My Account</h1>
+					<p>Your personal information, safely kept.</p>
+				</div>
+
+				<!-- Account Card -->
+				<div class="account-card">
+
+					<!-- Profile -->
+					<div class="profile-section">
+
+						<div class="profile-avatar"
+							th:text="${#strings.substring(user.username, 0, 1).toUpperCase()}">
+							U</div>
+
+						<div class="profile-info">
+							<h2 th:text="${user.username}">Username</h2>
+							<p>NoteVault Member</p>
+						</div>
+
+					</div>
+
+					<!-- Account Details -->
+					<h3 class="details-heading">Account Information</h3>
+
+					<div class="details-grid">
+
+						<div class="detail-item">
+							<span class="detail-label">Username</span>
+							<div class="detail-value" th:text="${user.username}">Username</div>
+						</div>
+
+						<div class="detail-item">
+							<span class="detail-label">Email Address</span>
+							<div class="detail-value" th:text="${user.email}">email@example.com</div>
+						</div>
+
+						<div class="detail-item">
+							<span class="detail-label">Account Role</span>
+							<div class="detail-value" th:text="${user.role}">USER</div>
+						</div>
+
+						<div class="detail-item">
+							<span class="detail-label">Account Status</span>
+
+							<div class="detail-value"
+								th:classappend="${user.enabled} ? ' status-active' : ' status-disabled'"
+								th:text="${user.enabled} ? 'Active' : 'Disabled'">Active</div>
+						</div>
+
+						<div class="detail-item">
+							<span class="detail-label">Member Since</span>
+							<div class="detail-value"
+								th:text="${#temporals.format(user.createdAt, 'dd MMMM yyyy')}">
+								18 December 2026</div>
+						</div>
+
+						<div class="detail-item">
+							<span class="detail-label">Account ID</span>
+							<div class="detail-value" th:text="${user.id}">1</div>
+						</div>
+
+					</div>
+
+					<div class="account-actions">
+
+						<a th:href="@{/account/change-password}" class="back-btn">
+							Change Password </a> <a th:href="@{/dashboard}" class="back-btn">
+							Back to Dashboard </a>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</main>
+
+		<!-- Footer -->
+		<footer class="account-footer"> © 2026 NoteVault. Your
+			thoughts, safely kept. </footer>
+
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

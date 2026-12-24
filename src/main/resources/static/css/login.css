@@ -1,0 +1,1554 @@
+
+/* =========================================================
+   NOTEVAULT — COZY IVORY VAULT THEME
+   Complete Login Page Stylesheet
+========================================================= */
+
+/* -------------------- ROOT COLORS -------------------- */
+
+:root {
+    --ivory: #fff8ef;
+    --cream: #f8ecdd;
+    --warm-cream: #f1dfca;
+    --light-brown: #d7b99a;
+    --caramel: #ad8059;
+    --mocha: #795035;
+    --deep-mocha: #56351f;
+    --gold: #c99a4d;
+    --text: #68452d;
+    --muted: #a1846b;
+    --white: #fffdf9;
+}
+
+/* -------------------- GLOBAL -------------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "DM Sans", sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at 18% 12%,
+            rgba(255,255,255,.9),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 85% 18%,
+            rgba(205,163,119,.22),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #f7e9d9 0%,
+            #ead3bb 48%,
+            #f6e9d9 100%
+        );
+}
+
+/* -------------------- PAGE BACKGROUND -------------------- */
+
+.page-wrapper {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 20px 5% 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            transparent 78%,
+            rgba(153,105,65,.08) 78%,
+            rgba(153,105,65,.13) 100%
+        );
+}
+
+/* Soft sunlight */
+
+.page-wrapper::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    top: -100px;
+    left: 5%;
+
+    width: 430px;
+    height: 520px;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(255,247,220,.75),
+        rgba(255,247,220,.2) 48%,
+        transparent 72%
+    );
+
+    filter: blur(12px);
+}
+
+/* Floorboard effect */
+
+.page-wrapper::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 21%;
+
+    pointer-events: none;
+    opacity: .23;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0,
+            transparent 38px,
+            rgba(119,76,43,.19) 39px,
+            transparent 41px
+        ),
+        linear-gradient(180deg, #d8b797, #b98d68);
+}
+
+/* -------------------- BRAND -------------------- */
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: var(--deep-mocha);
+
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -.6px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(173,128,89,.35);
+    border-radius: 50%;
+
+    color: var(--gold);
+    background: rgba(255,250,242,.65);
+
+    font-size: 20px;
+}
+
+.brand-tagline {
+    margin: 3px 0 0;
+
+    color: #9b795b;
+
+    font-family: "Playfair Display", serif;
+    font-size: 13px;
+    letter-spacing: .35px;
+}
+
+/* -------------------- MAIN LOGIN LAYOUT -------------------- */
+
+.login-scene {
+    position: relative;
+
+    width: min(1120px, 100%);
+    min-height: 590px;
+
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: minmax(390px, 1.05fr) minmax(300px, .85fr);
+
+    align-items: center;
+    justify-items: center;
+
+    gap: 30px;
+
+    margin: 8px auto 0;
+    padding: 20px 25px 65px;
+}
+
+/* -------------------- LOGIN CARD -------------------- */
+
+.login-card {
+    position: relative;
+    z-index: 3;
+
+    width: min(100%, 455px);
+
+    padding: 43px 43px 30px;
+
+    border: 1px solid rgba(194,157,119,.35);
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,253,248,.98),
+            rgba(250,239,225,.97)
+        );
+
+    box-shadow:
+        0 25px 65px rgba(94,59,34,.16),
+        0 7px 18px rgba(94,59,34,.08),
+        inset 0 1px 0 rgba(255,255,255,.95);
+
+    backdrop-filter: blur(8px);
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+
+    border: 1px solid rgba(191,153,113,.13);
+    border-radius: 14px;
+
+    pointer-events: none;
+}
+
+/* -------------------- CARD HEADING -------------------- */
+
+.card-heading {
+    position: relative;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    display: inline-block;
+
+    margin-bottom: 9px;
+
+    color: #a17d5b;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.card-heading h1 {
+    margin: 0;
+
+    color: var(--deep-mocha);
+
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 3vw, 37px);
+    font-weight: 700;
+    letter-spacing: -.8px;
+}
+
+.card-heading p {
+    margin: 8px 0 0;
+
+    color: #a08770;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* -------------------- ALERTS -------------------- */
+
+.login-card .alert {
+    position: relative;
+    z-index: 1;
+
+    padding: 10px 12px;
+
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.login-card .alert-danger {
+    border: 1px solid #e9c9bd;
+    background: #fbede8;
+    color: #925243;
+}
+
+.login-card .alert-success {
+    border: 1px solid #d6dfc8;
+    background: #f0f4e9;
+    color: #61764f;
+}
+
+/* -------------------- LOGIN FORM -------------------- */
+
+#loginForm {
+    position: relative;
+    z-index: 1;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #76583e;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 47px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #e4d2be;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: rgba(255,253,249,.85);
+    color: #62452e;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.form-control::placeholder {
+    color: #b49d85;
+}
+
+.form-control:hover {
+    border-color: #c9aa88;
+}
+
+.form-control:focus {
+    border-color: #b58b63;
+    background: #fffefa;
+
+    box-shadow: 0 0 0 4px rgba(181,139,99,.13);
+}
+
+/* -------------------- LOGIN BUTTON -------------------- */
+
+.login-btn {
+    width: 100%;
+    min-height: 49px;
+
+    margin-top: 5px;
+    padding: 12px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #946744, #70482d);
+    color: #fffaf3;
+
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 17px rgba(93,59,34,.2);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.login-btn span {
+    font-family: "DM Sans", sans-serif;
+    font-size: 20px;
+
+    transition: transform .25s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(135deg, #805737, #5e3c26);
+
+    box-shadow: 0 10px 22px rgba(93,59,34,.24);
+}
+
+.login-btn:hover span {
+    transform: translateX(4px);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* -------------------- REGISTER LINK -------------------- */
+
+.register-section {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 21px;
+
+    text-align: center;
+
+    color: #a08770;
+    font-size: 12px;
+}
+
+.register-section a {
+    margin-left: 4px;
+
+    color: #8a5e3b;
+
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-section a:hover {
+    color: #56351f;
+    text-decoration: underline;
+}
+
+/* -------------------- CARD FOOTER -------------------- */
+
+.card-footer-text {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 22px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(181,145,108,.2);
+
+    color: #b19a83;
+
+    text-align: center;
+
+    font-family: "Playfair Display", serif;
+    font-size: 11px;
+    letter-spacing: .2px;
+}
+
+/* -------------------- VAULT SCENE -------------------- */
+
+.door-scene {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 475px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    perspective: 1000px;
+}
+
+.door-label {
+    margin-bottom: 13px;
+
+    color: #92704e;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    text-shadow: 0 1px 0 rgba(255,255,255,.5);
+}
+
+/* Vault outer frame */
+
+.door-frame {
+    position: relative;
+
+    width: 245px;
+    height: 390px;
+
+    padding: 9px;
+
+    border: 2px solid #8a5a35;
+    border-bottom: 0;
+
+    border-radius: 125px 125px 4px 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4d2e1b,
+            #a36f43 12%,
+            #5b351e 88%,
+            #3e2518
+        );
+
+    box-shadow:
+        0 22px 40px rgba(72,43,24,.28),
+        inset 0 0 0 2px rgba(229,185,125,.25);
+}
+
+.door-frame::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+
+    border: 1px solid rgba(232,190,132,.5);
+    border-radius: 120px 120px 2px 2px;
+
+    pointer-events: none;
+}
+
+/* Vault door */
+
+.door {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    transform-origin: left center;
+
+    border: 2px solid #4d2d19;
+    border-radius: 112px 112px 2px 2px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(40,22,12,.12) 0,
+            rgba(40,22,12,.12) 2px,
+            transparent 3px,
+            transparent 34px
+        ),
+        linear-gradient(
+            90deg,
+            #704326,
+            #a16c40 18%,
+            #754627 55%,
+            #4e2e1b
+        );
+
+    box-shadow:
+        inset 0 0 18px rgba(35,19,10,.35),
+        inset 4px 0 8px rgba(255,224,180,.12);
+
+    transition: transform 1.5s cubic-bezier(.65,0,.25,1);
+
+    transform-style: preserve-3d;
+}
+
+/* Vault panels */
+
+.door-panel {
+    position: absolute;
+
+    left: 13%;
+    width: 74%;
+
+    border: 2px solid rgba(52,29,16,.45);
+    border-radius: 75px 75px 8px 8px;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(219,171,111,.16),
+        0 0 0 1px rgba(225,184,130,.12);
+}
+
+.door-panel-top {
+    top: 8%;
+    height: 48%;
+}
+
+.door-panel-bottom {
+    top: 61%;
+    height: 29%;
+
+    border-radius: 7px;
+}
+
+/* Vault brand */
+
+.door-brand {
+    position: absolute;
+
+    top: 48%;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+
+    transform: translate(-50%, -50%);
+
+    color: rgba(244,209,164,.8);
+
+    font-family: "Playfair Display", serif;
+}
+
+.door-brand span {
+    font-size: 19px;
+}
+
+.door-brand small {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Handle */
+
+.door-handle {
+    position: absolute;
+
+    top: 56%;
+    right: 11%;
+
+    width: 14px;
+    height: 43px;
+
+    border: 3px solid #d7a64f;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #8c5c26,
+        #f2d18a,
+        #9a672d
+    );
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.3);
+}
+
+/* Keyhole */
+
+.door-keyhole {
+    position: absolute;
+
+    top: 68%;
+    right: 13%;
+
+    color: #e4b966;
+    font-size: 19px;
+}
+
+/* Caption */
+
+.door-caption {
+    margin-top: 18px;
+
+    color: #8c6a4b;
+
+    font-family: "Playfair Display", serif;
+    font-size: 13px;
+    font-style: italic;
+
+    text-align: center;
+}
+
+/* -------------------- LOCK MASCOT -------------------- */
+
+.lock-character {
+    --walk-distance: 0px;
+
+    position: absolute;
+    z-index: 5;
+
+    left: 5%;
+    bottom: 42px;
+
+    width: 105px;
+    height: 145px;
+
+    transform: translateX(var(--walk-distance));
+    transform-origin: center bottom;
+
+    transition: transform 1.8s cubic-bezier(.2,.75,.25,1);
+
+    filter: drop-shadow(0 9px 7px rgba(66,40,23,.22));
+
+    will-change: transform;
+}
+
+/* Lock shackle */
+
+.lock-shackle {
+    position: absolute;
+
+    top: 0;
+    left: 28px;
+
+    width: 49px;
+    height: 47px;
+
+    border: 8px solid #b77c35;
+    border-bottom: 0;
+
+    border-radius: 28px 28px 0 0;
+
+    background: transparent;
+
+    box-shadow:
+        inset 2px 0 2px rgba(255,255,255,.6),
+        2px 0 3px rgba(76,45,20,.3);
+}
+
+/* Lock body */
+
+.lock-body {
+    position: absolute;
+
+    top: 32px;
+    left: 8px;
+
+    width: 91px;
+    height: 91px;
+
+    border: 2px solid #9a6227;
+    border-radius: 20px 20px 24px 24px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,.55),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #f5c875,
+            #d99b3e 48%,
+            #b8792c
+        );
+
+    box-shadow:
+        inset 0 3px 5px rgba(255,255,255,.55),
+        inset -5px -5px 9px rgba(111,65,21,.2),
+        0 4px 7px rgba(79,46,20,.2);
+}
+
+/* Eyes */
+
+.lock-eyes {
+    position: absolute;
+
+    top: 23px;
+    left: 20px;
+
+    display: flex;
+    gap: 13px;
+}
+
+.eye {
+    width: 17px;
+    height: 22px;
+
+    display: block;
+    overflow: hidden;
+
+    border: 1px solid #6c4a2d;
+    border-radius: 50%;
+
+    background: #fffdf7;
+}
+
+.pupil {
+    position: absolute;
+
+    width: 7px;
+    height: 10px;
+
+    margin: 6px 0 0 5px;
+
+    border-radius: 50%;
+    background: #30251e;
+}
+
+/* Eyebrows */
+
+.lock-brows {
+    position: absolute;
+
+    top: 16px;
+    left: 20px;
+
+    display: flex;
+    gap: 17px;
+}
+
+.lock-brows span {
+    width: 15px;
+    height: 3px;
+
+    border-radius: 5px;
+    background: #684426;
+}
+
+/* Mouth */
+
+.lock-mouth {
+    position: absolute;
+
+    top: 54px;
+    left: 39px;
+
+    width: 13px;
+    height: 8px;
+
+    border-bottom: 2px solid #754324;
+    border-radius: 50%;
+
+    transition: all .3s ease;
+}
+
+/* Lock keyhole */
+
+.lock-keyhole {
+    position: absolute;
+
+    bottom: 9px;
+    left: 39px;
+
+    width: 12px;
+    height: 18px;
+
+    border-radius: 9px 9px 5px 5px;
+
+    background: #70431f;
+}
+
+.lock-keyhole::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -3px;
+    left: 3px;
+
+    width: 6px;
+    height: 7px;
+
+    background: #70431f;
+}
+
+/* Arms */
+
+.lock-arm {
+    position: absolute;
+
+    top: 67px;
+
+    width: 25px;
+    height: 9px;
+
+    border-radius: 10px;
+
+    background: #d89a45;
+}
+
+.arm-left {
+    left: -9px;
+    transform: rotate(25deg);
+}
+
+.arm-right {
+    right: -9px;
+    transform: rotate(-25deg);
+}
+
+/* Hands */
+
+.lock-hand {
+    position: absolute;
+
+    top: -4px;
+
+    width: 17px;
+    height: 17px;
+
+    border: 1px solid #d9c5a9;
+    border-radius: 50%;
+
+    background: #fff9ef;
+}
+
+.arm-left .lock-hand {
+    left: -5px;
+}
+
+.arm-right .lock-hand {
+    right: -5px;
+}
+
+/* Legs */
+
+.lock-leg {
+    position: absolute;
+
+    top: 116px;
+
+    width: 10px;
+    height: 19px;
+
+    border-radius: 6px;
+
+    background: #9a622c;
+
+    transform-origin: top center;
+}
+
+.leg-left {
+    left: 31px;
+}
+
+.leg-right {
+    right: 31px;
+}
+
+/* Feet */
+
+.lock-foot {
+    position: absolute;
+
+    bottom: -4px;
+    left: -5px;
+
+    width: 20px;
+    height: 9px;
+
+    border-radius: 10px;
+
+    background: #67442c;
+}
+
+/* Mascot key */
+
+.mascot-key {
+    position: absolute;
+
+    top: 72px;
+    right: -22px;
+
+    width: 30px;
+    height: 25px;
+
+    transform: rotate(-25deg);
+    transform-origin: 5px center;
+}
+
+.key-ring {
+    position: absolute;
+
+    top: 4px;
+    left: 0;
+
+    width: 12px;
+    height: 12px;
+
+    border: 3px solid #e4b64f;
+    border-radius: 50%;
+}
+
+.key-shaft {
+    position: absolute;
+
+    top: 9px;
+    left: 10px;
+
+    width: 20px;
+    height: 4px;
+
+    border-radius: 3px;
+
+    background: #d9a43f;
+}
+
+.key-tooth {
+    position: absolute;
+
+    top: 10px;
+    right: 0;
+
+    width: 5px;
+    height: 8px;
+
+    border-right: 3px solid #d9a43f;
+    border-bottom: 3px solid #d9a43f;
+}
+
+/* -------------------- MASCOT EXPRESSIONS -------------------- */
+
+/* Sad expression */
+
+.lock-sad .lock-mouth {
+    top: 58px;
+    height: 8px;
+
+    border-top: 2px solid #754324;
+    border-bottom: 0;
+}
+
+.lock-sad .lock-brows span {
+    transform: rotate(-15deg);
+}
+
+/* Happy expression */
+
+.lock-happy .lock-mouth {
+    top: 49px;
+    height: 13px;
+
+    border: 2px solid #754324;
+    border-top: 0;
+
+    border-radius: 0 0 12px 12px;
+}
+
+/* Looking / curious expression */
+
+.lock-looking .pupil,
+.lock-curious .pupil {
+    transform: translateX(2px);
+}
+
+/* -------------------- WALKING ANIMATION -------------------- */
+
+.lock-walking .leg-left {
+    animation: lockStep .3s ease-in-out infinite alternate;
+}
+
+.lock-walking .leg-right {
+    animation: lockStep .3s ease-in-out infinite alternate-reverse;
+}
+
+.lock-walking .arm-left {
+    animation: armStep .3s ease-in-out infinite alternate;
+}
+
+.lock-walking .arm-right {
+    animation: armStep .3s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes lockStep {
+    from {
+        transform: rotate(-20deg);
+    }
+
+    to {
+        transform: rotate(20deg);
+    }
+}
+
+@keyframes armStep {
+    from {
+        transform: rotate(40deg);
+    }
+
+    to {
+        transform: rotate(-35deg);
+    }
+}
+
+/* -------------------- FOOTER -------------------- */
+
+.page-footer {
+    position: relative;
+    z-index: 2;
+
+    margin-top: auto;
+    padding: 8px 0 3px;
+
+    color: #a2866b;
+
+    font-family: "Playfair Display", serif;
+    font-size: 11px;
+
+    text-align: center;
+}
+
+/* =========================================================
+   DESKTOP VIEWPORT FIT
+========================================================= */
+
+@media (min-width: 901px) {
+    html,
+    body {
+        height: 100%;
+    }
+
+    body {
+        min-height: 100%;
+    }
+
+    .page-wrapper {
+        height: 100vh;
+        height: 100svh;
+        min-height: 0;
+    }
+
+    .login-scene {
+        min-height: 0;
+        padding-bottom: 35px;
+    }
+}
+
+/* Short desktop screens */
+
+@media (min-width: 901px) and (max-height: 800px) {
+    .page-wrapper {
+        padding-top: 10px;
+        padding-bottom: 6px;
+    }
+
+    .brand-header {
+        font-size: 26px;
+    }
+
+    .brand-icon {
+        width: 33px;
+        height: 33px;
+    }
+
+    .login-scene {
+        gap: 20px;
+        padding-top: 8px;
+        padding-bottom: 20px;
+    }
+
+    .login-card {
+        padding: 30px 35px 22px;
+    }
+
+    .card-heading {
+        margin-bottom: 18px;
+    }
+
+    .form-group {
+        margin-bottom: 14px;
+    }
+
+    .form-control {
+        min-height: 43px;
+        padding: 10px 13px;
+    }
+
+    .door-scene {
+        height: 390px;
+    }
+
+    .door-frame {
+        width: 215px;
+        height: 330px;
+    }
+
+    .lock-character {
+        bottom: 25px;
+    }
+}
+
+/* Very short desktop screens */
+
+@media (min-width: 901px) and (max-height: 650px) {
+    .page-wrapper {
+        padding-top: 6px;
+        padding-bottom: 4px;
+    }
+
+    .brand-tagline {
+        font-size: 11px;
+    }
+
+    .login-scene {
+        padding-top: 4px;
+        padding-bottom: 8px;
+    }
+
+    .login-card {
+        padding: 20px 30px 17px;
+    }
+
+    .card-heading {
+        margin-bottom: 12px;
+    }
+
+    .card-heading h1 {
+        font-size: 29px;
+    }
+
+    .card-heading p {
+        margin-top: 4px;
+        font-size: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    .form-control {
+        min-height: 39px;
+        padding: 8px 12px;
+    }
+
+    .login-btn {
+        min-height: 42px;
+        padding: 9px 15px;
+    }
+
+    .register-section {
+        margin-top: 13px;
+    }
+
+    .card-footer-text {
+        margin-top: 13px;
+        padding-top: 10px;
+    }
+
+    .door-scene {
+        height: 330px;
+    }
+
+    .door-frame {
+        width: 185px;
+        height: 275px;
+    }
+
+    .door-caption {
+        margin-top: 10px;
+    }
+
+    .lock-character {
+        transform: translateX(var(--walk-distance)) scale(.85);
+        transform-origin: left bottom;
+        bottom: 18px;
+    }
+}
+
+/* -------------------- TABLET -------------------- */
+
+@media (max-width: 900px) {
+    .login-scene {
+        grid-template-columns: minmax(330px, 1fr) minmax(230px, .75fr);
+        gap: 15px;
+    }
+
+    .login-card {
+        padding: 35px 28px 25px;
+    }
+
+    .door-frame {
+        width: 205px;
+        height: 345px;
+    }
+
+    .lock-character {
+        left: 1%;
+        transform: translateX(var(--walk-distance)) scale(.88);
+        transform-origin: left bottom;
+    }
+}
+
+/* -------------------- MOBILE -------------------- */
+
+@media (max-width: 680px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+    }
+
+    body {
+        min-height: 100vh;
+    }
+
+    .page-wrapper {
+        height: auto;
+        min-height: 100svh;
+
+        padding: 16px 14px 12px;
+
+        overflow: hidden;
+    }
+
+    .brand-header {
+        font-size: 25px;
+    }
+
+    .brand-icon {
+        width: 33px;
+        height: 33px;
+    }
+
+    .login-scene {
+        width: 100%;
+        min-height: auto;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 22px;
+
+        margin-top: 15px;
+
+        padding: 8px 3px 145px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 430px;
+
+        padding: 32px 24px 25px;
+    }
+
+    .door-scene {
+        height: 270px;
+        min-height: 270px;
+    }
+
+    .door-frame {
+        width: 165px;
+        height: 245px;
+    }
+
+    .lock-character {
+        left: 4%;
+        bottom: 18px;
+
+        transform: translateX(var(--walk-distance)) scale(.75);
+        transform-origin: left bottom;
+    }
+
+    .page-footer {
+        margin-top: 0;
+    }
+}
+
+/* -------------------- SMALL MOBILE -------------------- */
+
+@media (max-width: 380px) {
+    .page-wrapper {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .login-card {
+        padding: 27px 19px 22px;
+    }
+
+    .card-heading h1 {
+        font-size: 28px;
+    }
+
+    .form-control {
+        min-height: 44px;
+    }
+
+    .door-frame {
+        width: 150px;
+        height: 225px;
+    }
+}
+
+/* -------------------- REDUCED MOTION -------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+/* =====================================================
+   NOTEVAULT — SUCCESSFUL VAULT ENTRY ANIMATION
+===================================================== */
+
+/* Open the vault door */
+.door.door-open {
+    transform: rotateY(-110deg);
+}
+
+/* Key turns */
+.mascot-key.key-turning {
+    animation: turnMascotKey 0.65s ease-in-out forwards;
+}
+
+@keyframes turnMascotKey {
+    0%   { transform: rotate(-25deg); }
+    40%  { transform: rotate(75deg); }
+    70%  { transform: rotate(55deg); }
+    100% { transform: rotate(90deg); }
+}
+
+/* Happy expression */
+.lock-happy .lock-mouth {
+    top: 49px;
+    height: 13px;
+    border: 2px solid #754324;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+}
+
+/* Disappear after entering */
+.lock-entered {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+/* Smooth door opening */
+.door {
+    backface-visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .door.door-open,
+    .mascot-key.key-turning {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   VAULT INTERIOR — WELCOME BACK REVEAL
+========================================= */
+
+.door-frame {
+    overflow: visible;
+}
+
+/* Interior behind the door */
+.vault-interior {
+    position: absolute;
+    z-index: 0;
+    inset: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 110px 110px 2px 2px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(232, 190, 126, .35),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #382215,
+            #624027 55%,
+            #29190f
+        );
+
+    box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, .65),
+        inset 0 0 12px rgba(224, 177, 106, .25);
+}
+
+/* Welcome message */
+.vault-welcome {
+    width: 100%;
+    padding: 15px;
+
+    text-align: center;
+
+    opacity: 0;
+    transform: scale(.8);
+
+    transition:
+        opacity 1s ease .5s,
+        transform 1s ease .5s;
+}
+
+.vault-frame.vault-revealed .vault-welcome {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.welcome-icon {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #f0ca83;
+    font-size: 28px;
+
+    text-shadow: 0 0 18px rgba(240, 202, 131, .8);
+}
+
+.vault-welcome h2 {
+    margin: 0;
+
+    color: #fff0d3;
+
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 600;
+
+    text-shadow: 0 0 15px rgba(244, 197, 122, .5);
+}
+
+.vault-welcome p {
+    margin-top: 12px;
+
+    color: #e3c49b;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+}
+
+.welcome-decoration {
+    display: block;
+    margin-top: 12px;
+
+    color: #d9a85e;
+    font-size: 22px;
+}
+
+/* Door must stay above the interior */
+.door {
+    z-index: 2;
+}

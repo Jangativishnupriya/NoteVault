@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Note | NoteVault</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            background: #f8f5f0;
+            font-family: 'DM Sans', sans-serif;
+            color: #4b3b2e;
+        }
+
+        .edit-page {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .edit-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px 20px;
+        }
+
+        .edit-container {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            color: #76583f;
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #9b8978;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .note-form {
+            background: #fffdf9;
+            border: 1px solid #eee4d8;
+            border-radius: 18px;
+            padding: 30px 35px;
+            box-shadow: 0 8px 30px rgba(75, 59, 46, 0.07);
+        }
+
+        .form-label {
+            color: #76583f;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            background: #fcfaf6;
+            border: 1px solid #e6d9ca;
+            border-radius: 9px;
+            padding: 11px 14px;
+            color: #4b3b2e;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            background: #fffdf9;
+            border-color: #b99a75;
+            box-shadow: 0 0 0 3px rgba(185, 154, 117, 0.15);
+        }
+
+        .form-control.is-invalid {
+            border-color: #c66b62;
+            background-image: none;
+        }
+
+        .form-control.is-invalid:focus {
+            border-color: #c66b62;
+            box-shadow: 0 0 0 3px rgba(198, 107, 98, 0.12);
+        }
+
+        textarea.form-control {
+            height: 190px;
+            resize: vertical;
+        }
+
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        .validation-message {
+            color: #bd5d53;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .character-counter {
+            color: #a18d78;
+            font-size: 11px;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .update-btn {
+            background: #987653;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 25px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .update-btn:hover {
+            background: #76583f;
+            color: white;
+        }
+
+        .cancel-btn {
+            color: #8b7968;
+            text-decoration: none;
+            padding: 11px 18px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .cancel-btn:hover {
+            color: #654a32;
+        }
+
+        @media (min-width: 769px) and (max-height: 800px) {
+            .edit-main {
+                padding: 15px 20px;
+            }
+
+            .page-heading {
+                margin-bottom: 15px;
+            }
+
+            .page-title {
+                font-size: 29px;
+            }
+
+            .note-form {
+                padding: 22px 30px;
+            }
+
+            textarea.form-control {
+                height: 145px;
+            }
+
+            .field-group {
+                margin-bottom: 14px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-height: 650px) {
+            .edit-main {
+                padding: 9px 20px;
+            }
+
+            .page-heading {
+                margin-bottom: 10px;
+            }
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+            }
+
+            .note-form {
+                padding: 15px 25px;
+            }
+
+            textarea.form-control {
+                height: 105px;
+            }
+
+            .field-group {
+                margin-bottom: 10px;
+            }
+
+            .form-control {
+                padding: 8px 12px;
+            }
+
+            .update-btn,
+            .cancel-btn {
+                padding: 8px 17px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .edit-main {
+                padding: 30px 20px;
+            }
+
+            .page-title {
+                font-size: 30px;
+            }
+
+            .note-form {
+                padding: 25px;
+            }
+
+            textarea.form-control {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .edit-main {
+                padding: 25px 15px;
+            }
+
+            .page-heading {
+                margin-bottom: 20px;
+            }
+
+            .page-title {
+                font-size: 27px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .note-form {
+                padding: 20px;
+                border-radius: 14px;
+            }
+
+            textarea.form-control {
+                height: 180px;
+            }
+
+            .update-btn {
+                padding: 10px 17px;
+            }
+
+            .cancel-btn {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="edit-page">
+
+    <!-- NAVBAR -->
+    <div th:replace="~{fragments/navbar :: mainNavbar}"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="edit-main">
+
+        <div class="edit-container">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <h1 class="page-title">Edit Your Note</h1>
+
+                <p class="subtitle">
+                    Make changes to your thoughts and keep them safe.
+                </p>
+
+            </div>
+
+            <!-- EDIT FORM -->
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8 col-md-10">
+
+                    <div class="note-form">
+
+                        <form th:action="@{/notes/update}"
+                              th:object="${note}"
+                              method="post">
+
+                            <!-- PRESERVE NOTE ID -->
+                            <input type="hidden" th:field="*{id}">
+
+                            <!-- TITLE -->
+                            <div class="field-group">
+
+                                <label for="title" class="form-label">
+                                    Note Title
+                                </label>
+
+                                <input type="text"
+                                       id="title"
+                                       th:field="*{title}"
+                                       th:classappend="${#fields.hasErrors('title')} ? ' is-invalid' : ''"
+                                       class="form-control"
+                                       placeholder="Enter note title..."
+                                       maxlength="150">
+
+                                <div class="validation-message"
+                                     th:if="${#fields.hasErrors('title')}"
+                                     th:errors="*{title}">
+                                </div>
+
+                                <div class="character-counter">
+                                    <span id="titleCount">0</span>/150 characters
+                                </div>
+
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="field-group">
+
+                                <label for="content" class="form-label">
+                                    Your Thoughts
+                                </label>
+
+                                <textarea id="content"
+                                          th:field="*{content}"
+                                          th:classappend="${#fields.hasErrors('content')} ? ' is-invalid' : ''"
+                                          class="form-control"
+                                          placeholder="Write your thoughts..."></textarea>
+
+                                <div class="validation-message"
+                                     th:if="${#fields.hasErrors('content')}"
+                                     th:errors="*{content}">
+                                </div>
+
+                            </div>
+
+                            <!-- BUTTONS -->
+                            <div class="d-flex justify-content-end align-items-center gap-2">
+
+                                <a th:href="@{/notes}" class="cancel-btn">
+                                    Cancel
+                                </a>
+
+                                <button type="submit" class="update-btn">
+                                    Update Note
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- TITLE CHARACTER COUNTER -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const titleInput = document.getElementById("title");
+        const titleCount = document.getElementById("titleCount");
+
+        function updateTitleCount() {
+            titleCount.textContent = titleInput.value.length;
+        }
+
+        titleInput.addEventListener("input", updateTitleCount);
+
+        updateTitleCount();
+    });
+</script>
+
+</body>
+</html>
